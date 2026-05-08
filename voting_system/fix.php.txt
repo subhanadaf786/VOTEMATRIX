@@ -1,0 +1,13 @@
+<?php
+$hash = password_hash('voter123', PASSWORD_DEFAULT);
+$hash2 = password_hash('admin123', PASSWORD_DEFAULT);
+
+$conn = mysqli_connect('localhost', 'root', '', 'voting_system');
+
+mysqli_query($conn, "UPDATE voters SET password = '$hash'");
+mysqli_query($conn, "UPDATE admin SET password = '$hash2'");
+
+echo "DONE! All passwords have been fixed!";
+echo "<br>Voter password is now: voter123";
+echo "<br>Admin password is now: admin123";
+?>
